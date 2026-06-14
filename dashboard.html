@@ -19,6 +19,7 @@
             color: #e2e8f0;
             overflow: hidden;
             display: flex;
+            transition: background-color 0.3s ease;
         }
 
         /* Left Side: Stream Data Column */
@@ -28,6 +29,7 @@
             border-right: 2px solid #991b1b;
             position: relative;
             background-color: #000000;
+            transition: all 0.3s ease;
         }
 
         #sidebarCanvas {
@@ -43,6 +45,7 @@
             flex-direction: column;
             padding: 20px;
             overflow-y: auto;
+            transition: all 0.3s ease;
         }
 
         /* Console Header Block */
@@ -68,6 +71,8 @@
             color: #dc143c;
             font-size: 0.8rem;
             font-weight: bold;
+            display: block;
+            margin-top: 4px;
         }
 
         .sys-status {
@@ -78,7 +83,7 @@
         .status-locked {
             color: #dc143c;
             font-weight: bold;
-            animation: pulse 2s infinite;
+            letter-spacing: 1px;
         }
 
         /* Interactive Interlock Grid */
@@ -87,6 +92,7 @@
             grid-template-columns: 2fr 1fr;
             gap: 20px;
             flex: 1;
+            transition: all 0.3s ease;
         }
 
         .panel {
@@ -96,6 +102,7 @@
             padding: 20px;
             display: flex;
             flex-direction: column;
+            overflow-y: auto;
         }
 
         .panel-active {
@@ -111,9 +118,10 @@
             margin-bottom: 15px;
             border-bottom: 1px dashed #1e293b;
             padding-bottom: 5px;
+            font-weight: bold;
         }
 
-        /* Tactical Data Rows */
+        /* Tactical Data Rows (Generated dynamically by script.js) */
         .interlock-row {
             background-color: #111114;
             border: 1px solid #1e293b;
@@ -122,10 +130,12 @@
             display: grid;
             grid-template-columns: 1fr 1fr;
             gap: 15px;
+            transition: all 0.2s ease;
         }
 
         .data-segment {
             font-size: 0.85rem;
+            line-height: 1.5;
         }
 
         .segment-label {
@@ -133,15 +143,17 @@
             font-weight: bold;
             text-transform: uppercase;
             font-size: 0.75rem;
-            margin-bottom: 4px;
+            margin-bottom: 6px;
+            letter-spacing: 1px;
         }
 
-        /* Precedent Sniper Cards */
+        /* Precedent Sniper Cards (Generated dynamically by script.js) */
         .sniper-card {
             background-color: #161112;
             border: 1px solid #3f1619;
             padding: 12px;
             margin-bottom: 10px;
+            transition: all 0.2s ease;
         }
 
         .sniper-citation {
@@ -157,90 +169,127 @@
             line-height: 1.4;
         }
 
-        @keyframes pulse {
-            0% { opacity: 0.6; }
-            50% { opacity: 1; }
-            100% { opacity: 0.6; }
+        /* Nav Anchor Configuration */
+        .console-nav-link {
+            color: #64748b;
+            text-decoration: none;
+            font-size: 0.8rem;
+            border: 1px solid #1e293b;
+            padding: 4px 8px;
+            transition: all 0.2s ease;
+            text-transform: uppercase;
+            font-weight: bold;
+            margin-left: 15px;
+        }
+        .console-nav-link:hover {
+            color: #dc143c;
+            border-color: #dc143c;
+            background-color: #160406;
+        }
+
+
+        /* =====================================================================
+           ⚡ PODIUM MODE HUD OVERRIDES (Spacebar Activated)
+        ===================================================================== */
+        body.podium-engaged {
+            background-color: #000000;
+        }
+
+        body.podium-engaged .sidebar-stream {
+            width: 0px;
+            border-right: none;
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        body.podium-engaged .main-console {
+            padding: 30px;
+        }
+
+        body.podium-engaged .console-header {
+            border-color: #ffffff;
+            background: #000000;
+            box-shadow: none;
+        }
+
+        body.podium-engaged .status-locked {
+            color: #ffffff;
+        }
+
+        body.podium-engaged .panel:not(.panel-active) {
+            display: none !important; /* Total removal of background noise */
+        }
+
+        body.podium-engaged .panel.panel-active {
+            background-color: #000000;
+            border: 2px solid #dc143c;
+            padding: 30px;
+        }
+
+        body.podium-engaged .interlock-row {
+            background-color: #050505;
+            border: 1px solid #dc143c;
+            grid-template-columns: 1fr; /* Stack layout vertically for straight down scanning */
+            gap: 20px;
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+
+        body.podium-engaged .segment-label {
+            font-size: 0.9rem;
+            color: #ff4d6d;
+            border-bottom: 1px dashed #3a0b11;
+            padding-bottom: 4px;
+            margin-bottom: 10px;
+        }
+
+        body.podium-engaged .data-segment strong {
+            font-size: 1.4rem;
+            color: #ffffff;
+        }
+
+        body.podium-engaged .data-segment span {
+            font-size: 1.25rem;
+            color: #ffffff !important; /* Absolute white contrast for podium delivery */
+            line-height: 1.6;
         }
     </style>
 </head>
 <body>
 
-    <!-- Tactical Stream Margin -->
     <div class="sidebar-stream">
         <canvas id="sidebarCanvas"></canvas>
     </div>
 
-    <!-- Main Operational Mainframe -->
     <div class="main-console">
         
-        <!-- Header Node -->
         <div class="console-header">
             <div class="sys-title">
-                <h1>The Athena Matrix</h1>
+                <h1 id="consoleMainTitle">The Athena Matrix</h1>
                 <span>CASEFORGE ENGINE INTEGRATION // PRO SE DISCOVERY CONSOLE</span>
             </div>
-            <div class="sys-status">
-                <div>CORE STATUS: <span class="status-locked">DYNAMIC_LOCKED</span></div>
-                <div style="color: #64748b; font-size: 0.75rem; margin-top: 3px;">TARGET HEARING: T-MINUS 4 DAYS</div>
+            <div style="display: flex; align-items: center;">
+                <div class="sys-status">
+                    <div>CORE STATUS: <span class="status-locked">INITIALIZING</span></div>
+                    <div style="color: #64748b; font-size: 0.75rem; margin-top: 3px;">AWAITING SYSTEM PARAMETERS</div>
+                </div>
+                <a href="capture.html" class="console-nav-link">Open Ingestion Node →</a>
             </div>
         </div>
 
-        <!-- Working Data Grid -->
         <div class="grid-container">
             
-            <!-- Left Panel: Matrix Interlock Engine -->
             <div class="panel panel-active">
                 <div class="panel-title">Active Verification Matrix</div>
-                
-                <div class="interlock-row">
-                    <div class="data-segment">
-                        <div class="segment-label">Legal Dismissal Ground (Omnibus)</div>
-                        <strong>Sec. I: Procedural Nullity</strong><br>
-                        State failed to file a timely P.C. affidavit on the record. Warrantless arrest is legally void.
-                    </div>
-                    <div class="data-segment" style="border-left: 1px dashed #27272a; padding-left: 15px;">
-                        <div class="segment-label">Unassailable Digital Receipt (Supplemental)</div>
-                        <span style="color: #ffffff; background-color: #27272a; padding: 2px 5px; font-size: 0.7rem; font-weight: bold;">EXHIBIT [C]</span><br>
-                        NCIC Query Logs confirm NO stolen vehicle database entry existed at exact time of arrest.
-                    </div>
                 </div>
 
-                <div class="interlock-row">
-                    <div class="data-segment">
-                        <div class="segment-label">Legal Dismissal Ground (Omnibus)</div>
-                        <strong>Sec. II/III: Color of Law Collusion</strong><br>
-                        Police used criminal processing mechanisms to execute a private commercial asset repossession.
-                    </div>
-                    <div class="data-segment" style="border-left: 1px dashed #27272a; padding-left: 15px;">
-                        <div class="segment-label">Unassailable Digital Receipt (Supplemental)</div>
-                        <span style="color: #ffffff; background-color: #27272a; padding: 2px 5px; font-size: 0.7rem; font-weight: bold;">EXHIBIT [A]</span><br>
-                        JPD CAD Logs prove call run returned low-priority civil "DOR/RR" status code, not a felony hit.
-                    </div>
-                </div>
-
-            </div>
-
-            <!-- Right Panel: Case Law Sniper HUD -->
             <div class="panel">
                 <div class="panel-title">Sniper Precedent Logs</div>
-                
-                <div class="sniper-card">
-                    <div class="sniper-citation">People v. Quintano (Colo. 2005)</div>
-                    <div class="sniper-rule">Dismantles broad "course of conduct" windows. State must pin down specific transformation dates if a contract exists.</div>
                 </div>
-
-                <div class="sniper-card">
-                    <div class="sniper-title" style="color: #dc143c; font-size: 0.75rem; font-weight: bold; margin-bottom: 4px;">PROCEDURAL SQUEEZE ALARM</div>
-                    <div class="sniper-citation" style="color: #ff6b8b;">DA RESPONSE DEFAULT</div>
-                    <div class="sniper-rule">Court deadline was June 8, 2026. Silence equals procedural confession. Record stands uncontradicted.</div>
-                </div>
-            </div>
 
         </div>
     </div>
 
-    <!-- Script Engine: Margin Stream Separator -->
     <script>
         const canvas = document.getElementById('sidebarCanvas');
         const ctx = canvas.getContext('2d');
@@ -252,29 +301,28 @@
             canvas.height = window.innerHeight;
         });
 
-        const charset = "0123456789ABCDEFINTERLOCKCADNCIC";
+        const charset = "0123456789ABCDEFINTERLOCKCADNCICｱｲｳｴｵｶｷｸｹｺ";
         const chars = charset.split('');
         const fontSize = 12;
         const columns = canvas.width / fontSize;
         const drops = Array(Math.floor(columns)).fill(1);
 
         function drawSidebar() {
+            // Check if podium mode has disabled the display to save processing cycle threads
+            if (document.body.classList.contains("podium-engaged")) return;
+
             ctx.fillStyle = 'rgba(0, 0, 0, 0.08)';
             ctx.fillRect(0, 0, canvas.width, canvas.height);
-
             ctx.font = fontSize + 'px monospace';
 
             for (let i = 0; i < drops.length; i++) {
                 const text = chars[Math.floor(Math.random() * chars.length)];
-                
-                if (Math.random() > 0.98) {
+                if (Math.random() > 0.985) {
                     ctx.fillStyle = '#ffffff';
                 } else {
-                    ctx.fillStyle = '#991b1b'; // Darker background margin rain
+                    ctx.fillStyle = '#7f1d1d';
                 }
-
                 ctx.fillText(text, i * fontSize, drops[i] * fontSize);
-
                 if (drops[i] * fontSize > canvas.height && Math.random() > 0.95) {
                     drops[i] = 0;
                 }
@@ -283,5 +331,7 @@
         }
         setInterval(drawSidebar, 40);
     </script>
+
+    <script src="script.js"></script>
 </body>
 </html>
