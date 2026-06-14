@@ -169,22 +169,29 @@
             line-height: 1.4;
         }
 
-        /* Nav Anchor Configuration */
+        /* Navigation Layout Utilities */
+        .nav-cluster {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
         .console-nav-link {
             color: #64748b;
             text-decoration: none;
             font-size: 0.8rem;
             border: 1px solid #1e293b;
-            padding: 4px 8px;
+            padding: 6px 12px;
             transition: all 0.2s ease;
             text-transform: uppercase;
             font-weight: bold;
-            margin-left: 15px;
         }
+
         .console-nav-link:hover {
             color: #dc143c;
             border-color: #dc143c;
             background-color: #160406;
+            box-shadow: 0 0 10px rgba(220, 20, 60, 0.2);
         }
 
 
@@ -217,7 +224,7 @@
         }
 
         body.podium-engaged .panel:not(.panel-active) {
-            display: none !important; /* Total removal of background noise */
+            display: none !important; /* Strips out the sidebar precedents for raw focus */
         }
 
         body.podium-engaged .panel.panel-active {
@@ -229,7 +236,7 @@
         body.podium-engaged .interlock-row {
             background-color: #050505;
             border: 1px solid #dc143c;
-            grid-template-columns: 1fr; /* Stack layout vertically for straight down scanning */
+            grid-template-columns: 1fr; /* Stack panels vertically for vertical eye scanning */
             gap: 20px;
             padding: 20px;
             margin-bottom: 20px;
@@ -250,7 +257,7 @@
 
         body.podium-engaged .data-segment span {
             font-size: 1.25rem;
-            color: #ffffff !important; /* Absolute white contrast for podium delivery */
+            color: #ffffff !important; /* Maximum high-contrast delivery font configuration */
             line-height: 1.6;
         }
     </style>
@@ -268,11 +275,12 @@
                 <h1 id="consoleMainTitle">The Athena Matrix</h1>
                 <span>CASEFORGE ENGINE INTEGRATION // PRO SE DISCOVERY CONSOLE</span>
             </div>
-            <div style="display: flex; align-items: center;">
-                <div class="sys-status">
+            <div class="nav-cluster">
+                <div class="sys-status" style="margin-right: 15px;">
                     <div>CORE STATUS: <span class="status-locked">INITIALIZING</span></div>
                     <div style="color: #64748b; font-size: 0.75rem; margin-top: 3px;">AWAITING SYSTEM PARAMETERS</div>
                 </div>
+                <a href="inspector.html" class="console-nav-link">Open Inspector Node →</a>
                 <a href="capture.html" class="console-nav-link">Open Ingestion Node →</a>
             </div>
         </div>
@@ -308,7 +316,7 @@
         const drops = Array(Math.floor(columns)).fill(1);
 
         function drawSidebar() {
-            // Check if podium mode has disabled the display to save processing cycle threads
+            // Drop thread processes if podium view hides the panel
             if (document.body.classList.contains("podium-engaged")) return;
 
             ctx.fillStyle = 'rgba(0, 0, 0, 0.08)';
