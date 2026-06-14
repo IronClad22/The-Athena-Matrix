@@ -36,7 +36,7 @@
         /* HUD Overlay Layer */
         .splash-container {
             position: relative;
-            z-index: 2;
+            z-index: 5;
             text-align: center;
             display: flex;
             flex-direction: column;
@@ -44,31 +44,33 @@
             align-items: center;
             width: 100%;
             max-width: 850px;
-            padding: 30px;
-            background-color: rgba(0, 0, 0, 0.65);
-            border: 1px solid rgba(220, 20, 60, 0.15);
-            backdrop-filter: blur(4px);
-            box-shadow: 0 0 30px rgba(0, 0, 0, 0.9);
+            padding: 40px;
+            background-color: rgba(3, 3, 3, 0.88);
+            border: 1px solid rgba(220, 20, 60, 0.2);
+            backdrop-filter: blur(6px);
+            box-shadow: 0 0 40px rgba(0, 0, 0, 0.95);
         }
 
         /* Emblem Animation Matrix */
         .logo-emblem {
-            width: 260px;
-            height: 260px;
+            width: 240px;
+            height: 240px;
             object-fit: contain;
             opacity: 0;
             transform: scale(0.95);
-            filter: drop-shadow(0 0 20px rgba(220, 20, 60, 0.4));
-            animation: emblemInitialize 2.5s cubic-bezier(0.4, 0, 0.2, 1) forwards;
-            animation-delay: 0.5s;
-            margin-bottom: 30px;
+            filter: drop-shadow(0 0 25px rgba(220, 20, 60, 0.5));
+            animation: emblemInitialize 2s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+            animation-delay: 0.3s;
+            margin-bottom: 25px;
+            display: block;
         }
 
         /* Typewriter Output Console Block */
         .terminal-text-block {
-            min-height: 80px;
+            min-height: 90px;
             width: 100%;
             margin-bottom: 30px;
+            text-align: center;
         }
 
         .strategic-manifesto {
@@ -79,11 +81,10 @@
             text-transform: uppercase;
             line-height: 1.6;
             text-shadow: 0 0 10px rgba(220, 20, 60, 0.6);
-            display: inline;
         }
 
         .system-init-line {
-            display: block;
+            display: inline-block;
             margin-top: 15px;
             color: #dc143c;
             font-weight: bold;
@@ -93,15 +94,18 @@
             text-shadow: 0 0 8px rgba(220, 20, 60, 0.5);
         }
 
-        /* Custom Terminal Blinking Cursor */
+        /* Stationary Cursor Definition */
         .terminal-cursor {
             display: inline-block;
-            width: 10px;
+            width: 12px;
             height: 18px;
-            background-color: #dc143c;
-            margin-left: 5px;
-            animation: blink 0.8s infinite;
+            background-color: transparent;
+            margin-left: 4px;
             vertical-align: middle;
+        }
+
+        .terminal-cursor.active {
+            animation: blink 0.8s infinite;
         }
 
         /* Mission Profile Selection Grid */
@@ -112,8 +116,8 @@
             max-width: 550px;
             opacity: 0;
             transform: translateY(15px);
-            transition: opacity 1s ease, transform 1s cubic-bezier(0.4, 0, 0.2, 1);
-            pointer-events: none; /* Block input until visible */
+            transition: opacity 0.6s ease, transform 0.6s ease;
+            pointer-events: none;
         }
 
         .selection-panel.visible {
@@ -147,18 +151,93 @@
             text-shadow: 0 0 5px #ffffff;
         }
 
-        /* Operational Core Animations */
+        /* Authentication Node Styling */
+        .auth-node {
+            width: 100%;
+            max-width: 400px;
+            background-color: #08080a;
+            border: 1px solid #dc143c;
+            padding: 25px;
+            box-shadow: 0 0 20px rgba(220, 20, 60, 0.2);
+            display: none;
+            flex-direction: column;
+            opacity: 0;
+            transform: scale(0.98);
+            transition: opacity 0.5s ease, transform 0.5s ease;
+        }
+
+        .auth-node.active {
+            display: flex;
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        .auth-title {
+            font-size: 0.8rem;
+            color: #dc143c;
+            font-weight: bold;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 20px;
+            border-bottom: 1px dashed #27272a;
+            padding-bottom: 5px;
+            text-align: left;
+        }
+
+        .auth-form {
+            display: flex;
+            flex-direction: column;
+            text-align: left;
+        }
+
+        .auth-form label {
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            color: #94a3b8;
+            margin-bottom: 6px;
+            letter-spacing: 1px;
+            font-weight: bold;
+        }
+
+        .auth-form input {
+            background-color: #111114;
+            border: 1px solid #27272a;
+            color: #ffffff;
+            padding: 10px;
+            font-family: 'Consolas', monospace;
+            font-size: 0.85rem;
+            margin-bottom: 15px;
+            outline: none;
+        }
+
+        .auth-form input:focus {
+            border: 1px solid #dc143c;
+            box-shadow: 0 0 8px rgba(220, 20, 60, 0.15);
+        }
+
+        .auth-btn {
+            background-color: #dc143c;
+            color: #ffffff;
+            border: none;
+            padding: 12px;
+            font-family: 'Consolas', monospace;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            cursor: pointer;
+            transition: background 0.2s;
+            margin-top: 5px;
+        }
+
+        .auth-btn:hover {
+            background-color: #ef4444;
+            box-shadow: 0 0 15px rgba(220, 20, 60, 0.4);
+        }
+
+        /* Core Background Animations */
         @keyframes emblemInitialize {
-            0% {
-                opacity: 0;
-                transform: scale(0.95);
-                filter: drop-shadow(0 0 5px rgba(220, 20, 60, 0.1)) brightness(0.6);
-            }
-            100% {
-                opacity: 1;
-                transform: scale(1);
-                filter: drop-shadow(0 0 25px rgba(220, 20, 60, 0.5)) brightness(1);
-            }
+            0% { opacity: 0; transform: scale(0.95); }
+            100% { opacity: 1; transform: scale(1); }
         }
 
         @keyframes blink {
@@ -174,24 +253,41 @@
 
     <!-- Layer 2: Core HUD Interlock Chassis -->
     <div class="splash-container">
-        <!-- Direct alignment to your root file structure shortcut -->
-        <img src="athena_matrix_icon_512.png" alt="Athena Matrix Core" class="logo-emblem">
         
-        <!-- Typewriter Node Console -->
+        <!-- Center Target File Asset -->
+        <img src="athena_matrix_icon_512.png" alt="Athena Matrix Emblem" class="logo-emblem">
+        
+        <!-- Stationary Node Typewriter Console -->
         <div class="terminal-text-block">
             <span class="strategic-manifesto" id="quoteField"></span>
+            <span class="terminal-cursor" id="quoteCursor"></span>
+            <br>
             <span class="system-init-line" id="initField"></span>
-            <span class="terminal-cursor" id="cursorNode"></span>
+            <span class="terminal-cursor" id="initCursor"></span>
         </div>
 
         <!-- Mode Selection Array -->
         <div class="selection-panel" id="selectorPanel">
-            <div class="selector-box" onclick="window.location.href='dashboard.html'">[ Private Operations ]</div>
-            <div class="selector-box" onclick="window.location.href='capture.html'">[ Group Operations ]</div>
+            <div class="selector-box" onclick="LaunchSequence.intercept('private')">[ Private Operations ]</div>
+            <div class="selector-box" onclick="LaunchSequence.intercept('group')">[ Group Operations ]</div>
         </div>
+
+        <!-- Secure Authentication Gate Overlay -->
+        <div class="auth-node" id="authGate">
+            <div class="auth-title">Authentication Required // Clearance Tier 1</div>
+            <form class="auth-form" onsubmit="LaunchSequence.executeAccess(event)">
+                <label for="opId">Operator Identification</label>
+                <input type="text" id="opId" autocomplete="off" placeholder="e.g., OPERATOR_MANNING">
+                
+                <label for="opKey">Access Passkey</label>
+                <input type="password" id="opKey" placeholder="••••••••">
+                
+                <button type="submit" class="auth-btn">Execute Secure Access</button>
+            </form>
+        </div>
+
     </div>
 
-    <!-- Script Engine: Crimson Cascader & Typewriter Matrix -->
     <script>
         // --- CANVAS MATRIX STREAM ENGINE ---
         const canvas = document.getElementById('matrixCanvas');
@@ -204,31 +300,25 @@
         resizeCanvas();
         window.addEventListener('resize', resizeCanvas);
 
-        const charset = "ｱｲｳｴｵｶｷｸｹｺｻｼｽｾｿﾀﾁﾂﾃﾄﾅﾆﾇﾈﾉﾊﾋﾌﾍﾎﾏﾐﾑﾒﾓﾔﾕﾖﾗﾘﾙﾚﾛﾜﾝ1234567890ABCDEFINTERLOCKCADNCIC";
+        const charset = "0123456789ABCDEFINTERLOCKCADNCICｱｲｳｴｵｶｷｸｹｺ";
         const chars = charset.split('');
         const fontSize = 14;
-        let columns = canvas.width / fontSize;
+        let columns = Math.max(canvas.width / fontSize, 20);
         let drops = Array(Math.floor(columns)).fill(1);
 
         function drawMatrix() {
             ctx.fillStyle = 'rgba(0, 0, 0, 0.06)';
             ctx.fillRect(0, 0, canvas.width, canvas.height);
-
             ctx.font = fontSize + 'px monospace';
 
             for (let i = 0; i < drops.length; i++) {
                 const text = chars[Math.floor(Math.random() * chars.length)];
-                
                 if (Math.random() > 0.985) {
                     ctx.fillStyle = '#ffffff'; 
-                } else if (Math.random() > 0.88) {
-                    ctx.fillStyle = '#ff6b8b'; 
                 } else {
-                    ctx.fillStyle = '#991b1b'; // Shift background rain to deep red for maximum overlay contrast
+                    ctx.fillStyle = '#560e12'; 
                 }
-
                 ctx.fillText(text, i * fontSize, drops[i] * fontSize);
-
                 if (drops[i] * fontSize > canvas.height && Math.random() > 0.975) {
                     drops[i] = 0;
                 }
@@ -238,54 +328,89 @@
         setInterval(drawMatrix, 33);
 
 
-        // --- ASYNCHRONOUS TYPEWRITER CONTROLLER ---
+        // --- DYNAMIC SLOWED TYPEWRITER CONTROLLER ---
         const quoteString = "In strategic warfare, the victor wins before the battle is ever fought.";
-        const initString = "Initialize...";
+        const initString = "ATHENA MATRIX Initialize..."; // Updated parameter target
         
         const quoteField = document.getElementById("quoteField");
         const initField = document.getElementById("initField");
+        const quoteCursor = document.getElementById("quoteCursor");
+        const initCursor = document.getElementById("initCursor");
         const selectorPanel = document.getElementById("selectorPanel");
-        const cursorNode = document.getElementById("cursorNode");
 
         let quoteIndex = 0;
         let initIndex = 0;
+
+        function startSequence() {
+            quoteCursor.classList.add("active");
+            setTimeout(typeQuote, 600);
+        }
 
         function typeQuote() {
             if (quoteIndex < quoteString.length) {
                 quoteField.textContent += quoteString.charAt(quoteIndex);
                 quoteIndex++;
-                setTimeout(typeQuote, 35); // Pacing parameter for text stream velocity
+                setTimeout(typeQuote, 75); 
             } else {
-                // Pause slightly on the baseline quote before running deployment initialization
-                setTimeout(typeInitialization, 600);
+                quoteCursor.classList.remove("active");
+                quoteCursor.style.display = "none";
+                initCursor.classList.add("active");
+                setTimeout(typeInitialization, 700);
             }
         }
 
         function typeInitialization() {
-            // Align cursor to the second line configuration
-            initField.appendChild(cursorNode);
-            
             if (initIndex < initString.length) {
                 initField.textContent += initString.charAt(initIndex);
                 initIndex++;
-                // Re-append cursor to keep it stuck to the trailing character edge
-                initField.appendChild(cursorNode);
-                setTimeout(typeInitialization, 60);
+                setTimeout(typeInitialization, 120); 
             } else {
-                // Deployment complete. Cascade selector modules into view window
+                initCursor.classList.remove("active");
+                initCursor.style.display = "none";
                 setTimeout(revealSelectors, 400);
             }
         }
 
         function revealSelectors() {
             selectorPanel.classList.add("visible");
-            // Detach cursor from code to signal steady state execution
-            cursorNode.style.animation = "none";
-            cursorNode.style.backgroundColor = "transparent";
         }
 
-        // Initialize Typewriter execution loop delayed off main graphic fade-in parameter
-        setTimeout(typeQuote, 1800);
+
+        // --- ROUTING ENGINE INTERCEPT & AUTHENTICATION NODE ---
+        const LaunchSequence = {
+            targetNode: '',
+
+            intercept: function(mode) {
+                this.targetNode = mode;
+                
+                selectorPanel.classList.remove("visible");
+                selectorPanel.style.display = "none";
+                
+                const gate = document.getElementById("authGate");
+                gate.classList.add("active");
+                document.getElementById("opId").focus();
+            },
+
+            executeAccess: function(event) {
+                event.preventDefault();
+                
+                initField.style.display = "inline-block";
+                initField.textContent = "AUTHENTICATING SECURITY TOKENS...";
+                initField.style.color = "#ffffff";
+                
+                document.getElementById("authGate").classList.remove("active");
+
+                setTimeout(() => {
+                    if (this.targetNode === 'private') {
+                        window.location.href = 'dashboard.html';
+                    } else if (this.targetNode === 'group') {
+                        window.location.href = 'capture.html';
+                    }
+                }, 1200); 
+            }
+        };
+
+        window.onload = startSequence;
     </script>
 </body>
 </html>
