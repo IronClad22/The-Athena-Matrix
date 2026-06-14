@@ -51,6 +51,14 @@
             box-shadow: 0 0 40px rgba(0, 0, 0, 0.95);
         }
 
+        /* Rotating Wrapper Chassis */
+        .logo-wrapper {
+            display: block;
+            margin-bottom: 25px;
+            animation: emblemRotate 40s linear infinite; /* Slow, deliberate mainframe spin */
+            will-change: transform;
+        }
+
         /* Emblem Animation Matrix */
         .logo-emblem {
             width: 240px;
@@ -61,7 +69,6 @@
             filter: drop-shadow(0 0 25px rgba(220, 20, 60, 0.5));
             animation: emblemInitialize 2s cubic-bezier(0.4, 0, 0.2, 1) forwards;
             animation-delay: 0.3s;
-            margin-bottom: 25px;
             display: block;
         }
 
@@ -234,10 +241,15 @@
             box-shadow: 0 0 15px rgba(220, 20, 60, 0.4);
         }
 
-        /* Core Background Animations */
+        /* Core Graphical Animations */
         @keyframes emblemInitialize {
             0% { opacity: 0; transform: scale(0.95); }
             100% { opacity: 1; transform: scale(1); }
+        }
+
+        @keyframes emblemRotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
         }
 
         @keyframes blink {
@@ -248,16 +260,14 @@
 </head>
 <body>
 
-    <!-- Layer 1: Digital Stream Background -->
     <canvas id="matrixCanvas"></canvas>
 
-    <!-- Layer 2: Core HUD Interlock Chassis -->
     <div class="splash-container">
         
-        <!-- Center Target File Asset -->
-        <img src="athena_matrix_icon_512.png" alt="Athena Matrix Emblem" class="logo-emblem">
+        <div class="logo-wrapper">
+            <img src="athena_matrix_icon_512.png" alt="Athena Matrix Emblem" class="logo-emblem">
+        </div>
         
-        <!-- Stationary Node Typewriter Console -->
         <div class="terminal-text-block">
             <span class="strategic-manifesto" id="quoteField"></span>
             <span class="terminal-cursor" id="quoteCursor"></span>
@@ -266,13 +276,11 @@
             <span class="terminal-cursor" id="initCursor"></span>
         </div>
 
-        <!-- Mode Selection Array -->
         <div class="selection-panel" id="selectorPanel">
             <div class="selector-box" onclick="LaunchSequence.intercept('private')">[ Private Operations ]</div>
             <div class="selector-box" onclick="LaunchSequence.intercept('group')">[ Group Operations ]</div>
         </div>
 
-        <!-- Secure Authentication Gate Overlay -->
         <div class="auth-node" id="authGate">
             <div class="auth-title">Authentication Required // Clearance Tier 1</div>
             <form class="auth-form" onsubmit="LaunchSequence.executeAccess(event)">
@@ -330,7 +338,7 @@
 
         // --- DYNAMIC SLOWED TYPEWRITER CONTROLLER ---
         const quoteString = "In strategic warfare, the victor wins before the battle is ever fought.";
-        const initString = "ATHENA MATRIX Initialize..."; // Updated parameter target
+        const initString = "ATHENA MATRIX Initialize..."; 
         
         const quoteField = document.getElementById("quoteField");
         const initField = document.getElementById("initField");
