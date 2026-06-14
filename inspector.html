@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Athena Matrix // Metadata Inspector</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body, html {
+            width: 100%;
+            height: 100%;
+            background-color: #050505;
+            font-family: 'Consolas', 'Courier New', monospace;
+            color: #e2e8f0;
+            display: flex;
+            overflow: hidden;
+        }
+
+        /* Control Rail Blueprint */
+        .control-rail {
+            width: 80px;
+            height: 100%;
+            border-right: 2px solid #991b1b;
+            background: linear-gradient(180deg, #110002 0%, #000000 100%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding-top: 20px;
+        }
+
+        .rail-indicator {
+            writing-mode: vertical-rl;
+            text-orientation: mixed;
+            text-transform: uppercase;
+            letter-spacing: 4px;
+            color: #dc143c;
+            font-size: 0.85rem;
+            font-weight: bold;
+            transform: rotate(180deg);
+            margin-top: 30px;
+        }
+
+        /* Main Workspace Framework */
+        .workspace {
+            flex: 1;
+            height: 100%;
+            padding: 30px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .section-header {
+            border-bottom: 2px solid #dc143c;
+            padding-bottom: 10px;
+            margin-bottom: 25px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .section-header h2 {
+            font-size: 1.5rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: #ffffff;
+        }
+
+        .nav-btn {
+            background-color: transparent;
+            border: 1px solid #dc143c;
+            color: #dc143c;
+            padding: 6px 14px;
+            cursor: pointer;
+            text-decoration: none;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            font-weight: bold;
+            transition: all 0.2s ease;
+        }
+
+        .nav-btn:hover {
+            background-color: #dc143c;
+            color: #ffffff;
+            box-shadow: 0 0 10px rgba(220, 20, 60, 0.4);
+        }
+
+        /* Drag and Drop Target Dock */
+        .drop-zone {
+            width: 100%;
+            height: 180px;
+            border: 2px dashed #1e293b;
+            background-color: #0c0c0e;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-bottom: 25px;
+        }
+
+        .drop-zone.drag-over {
+            border-color: #dc143c;
+            background-color: #160406;
+            box-shadow: inset 0 0 15px rgba(220, 20, 60, 0.15);
+        }
+
+        .drop-zone p {
+            font-size: 0.9rem;
+            letter-spacing: 1px;
+            color: #94a3b8;
+            text-transform: uppercase;
+            margin-bottom: 10px;
+        }
+
+        .drop-zone span {
+            font-size: 0.75rem;
+            color: #dc143c;
+            font-weight: bold;
+        }
+
+        /* Split Forensic Dashboard Grid */
+        .forensic-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 25px;
+            flex: 1;
+        }
+
+        .analysis-panel {
+            background-color: #0c0c0e;
+            border: 1px solid #1e293b;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .panel-title {
+            font-size: 0.85rem;
+            color: #94a3b8;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            margin-bottom: 15px;
+            font-weight: bold;
+            border-bottom: 1px dashed #1e293b;
+            padding-bottom: 5px;
+        }
+
+        /* Metadata Parameters List */
+        .meta-list {
+            list-style: none;
+        }
+
+        .meta-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px 0;
+            border-bottom: 1px solid #111114;
+            font-size: 0.85rem;
+        }
+
+        .meta-label {
+            color: #dc143c;
+            font-weight: bold;
+            text-transform: uppercase;
+        }
+
+        .meta-value {
+            color: #ffffff;
+            word-break: break-all;
+            text-align: right;
+            max-width: 65%;
+        }
+
+        /* Hex Stream Output Viewport */
+        .hex-viewport {
+            background-color: #000000;
+            border: 1px solid #27272a;
+            padding: 15px;
+            font-family: 'Consolas', monospace;
+            font-size: 0.8rem;
+            color: #4ade80;
+            flex: 1;
+            overflow-y: auto;
+            white-space: pre-wrap;
+            line-height: 1.5;
+        }
+
+        #fileInput {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="control-rail">
+        <div class="rail-indicator">METADATA_INSPECTOR</div>
+    </div>
+
+    <div class="workspace">
+        
+        <div class="section-header">
+            <h2>Forensic File & Spoliation Analyzer</h2>
+            <a href="dashboard.html" class="nav-btn">← Return To Main Grid</a>
+        </div>
+
+        <div class="drop-zone" id="dropZone" onclick="document.getElementById('fileInput').click()">
+            <p>Drag and drop discovery asset here or click to mount</p>
+            <span>RAW MEDIA / EVIDENCE BINARY INGESTION DOCK</span>
+            <input type="file" id="fileInput">
+        </div>
+
+        <div class="forensic-grid">
+            
+            <div class="analysis-panel">
+                <div class="panel-title">Extracted File Header Record</div>
+                <ul class="meta-list" id="metaContainer">
+                    <li class="meta-item"><span class="meta-label">Status</span><span class="meta-value" style="color: #64748b;">AWAITING ASSET INGESTION...</span></li>
+                </ul>
+            </div>
+
+            <div class="analysis-panel">
+                <div class="panel-title">Raw Magic Number Byte Stream (Hex)</div>
+                <div class="hex-viewport" id="hexView">[HEX_STREAM_STANDBY]</div>
+            </div>
+
+        </div>
+
+    </div>
+
+    <script>
+        const dropZone = document.getElementById('dropZone');
+        const fileInput = document.getElementById('fileInput');
+        const metaContainer = document.getElementById('metaContainer');
+        const hexView = document.getElementById('hexView');
+
+        // Drag and drop animation hooks
+        ['dragenter', 'dragover'].forEach(eventName => {
+            dropZone.addEventListener(eventName, (e) => {
+                e.preventDefault();
+                dropZone.classList.add('drag-over');
+            }, false);
+        });
+
+        ['dragleave', 'drop'].forEach(eventName => {
+            dropZone.addEventListener(eventName, (e) => {
+                e.preventDefault();
+                dropZone.classList.remove('drag-over');
+            }, false);
+        });
+
+        dropZone.addEventListener('drop', (e) => {
+            const dt = e.dataTransfer;
+            const files = dt.files;
+            if (files.length > 0) processFile(files[0]);
+        });
+
+        fileInput.addEventListener('change', (e) => {
+            if (fileInput.files.length > 0) processFile(fileInput.files[0]);
+        });
+
+        // Main processing pipeline
+        function processFile(file) {
+            console.log(`[INGEST] Parsing asset: ${file.name}`);
+            
+            // 1. Render Basic Structural Properties
+            const lastMod = file.lastModifiedDate ? file.lastModifiedDate.toISOString() : new Date(file.lastModified).toISOString();
+            
+            metaContainer.innerHTML = `
+                <div class="meta-item"><span class="meta-label">File Name</span><span class="meta-value">${file.name}</span></div>
+                <div class="meta-item"><span class="meta-label">Declared Type</span><span class="meta-value">${file.type || 'UNKNOWN/RAW'}</span></div>
+                <div class="meta-item"><span class="meta-label">File Size</span><span class="meta-value">${(file.size / 1024 / 1024).toFixed(3)} MB (${file.size} bytes)</span></div>
+                <div class="meta-item"><span class="meta-label">Last Modified (OS)</span><span class="meta-value" style="color: #ff6b8b; font-weight: bold;">${lastMod}</span></div>
+                <div class="meta-item"><span class="meta-label">Integrity Status</span><span class="meta-value" id="integrityStatus" style="color: #64748b;">PARSING HEADERS...</span></div>
+            `;
+
+            // 2. Read Raw Binary Magic Numbers to Verify File Authenticity
+            const reader = new FileReader();
+            const hexReader = new FileReader();
+
+            // Read first 16 bytes for magic number analysis
+            reader.onload = function(e) {
+                const arr = new Uint8Array(e.target.result);
+                let headerHex = "";
+                for (let i = 0; i < arr.length; i++) {
+                    headerHex += arr[i].toString(16).toUpperCase().padStart(2, '0') + " ";
+                }
+                
+                verifyMagicNumbers(headerHex.trim(), file.name);
+            };
+            reader.readAsArrayBuffer(file.slice(0, 16));
+
+            // Read first 256 bytes to print structural view to the Hex Viewport
+            hexReader.onload = function(e) {
+                const arr = new Uint8Array(e.target.result);
+                let displayHex = "";
+                let asciiView = "";
+                
+                for (let i = 0; i < arr.length; i++) {
+                    displayHex += arr[i].toString(16).toUpperCase().padStart(2, '0') + " ";
+                    
+                    // Generate ASCII conversion track
+                    if (arr[i] >= 32 && arr[i] <= 126) {
+                        asciiView += String.fromCharCode(arr[i]);
+                    } else {
+                        asciiView += ".";
+                    }
+
+                    if ((i + 1) % 8 === 0) {
+                        displayHex += ` |  ${asciiView}\n`;
+                        asciiView = "";
+                    }
+                }
+                hexView.textContent = displayHex;
+            };
+            hexReader.readAsArrayBuffer(file.slice(0, 256));
+        }
+
+        // Validate hex markers against known system extensions
+        function verifyMagicNumbers(hex, filename) {
+            const statusEl = document.getElementById('integrityStatus');
+            const ext = filename.split('.').pop().toLowerCase();
+            
+            console.log(`[FORENSIC] Hex Header Signature: ${hex}`);
+            
+            let verified = false;
+            let signatureMatch = "UNKNOWN SIGNATURE";
+
+            // Known forensic signatures database
+            if (hex.startsWith("89 50 4E 47")) { signatureMatch = "PNG IMAGE"; if(ext === 'png') verified = true; }
+            else if (hex.startsWith("FF D8 FF")) { signatureMatch = "JPEG/JPG IMAGE"; if(ext === 'jpg' || ext === 'jpeg') verified = true; }
+            else if (hex.startsWith("25 50 44 46")) { signatureMatch = "PDF DOCUMENT"; if(ext === 'pdf') verified = true; }
+            else if (hex.startsWith("50 4B 03 04")) { signatureMatch = "ZIP/OFFICE ARCHIVE"; if(['zip','docx','xlsx'].includes(ext)) verified = true; }
+            else if (hex.includes("66 74 79 70")) { signatureMatch = "MP4 VIDEO CONTAINER"; if(ext === 'mp4') verified = true; }
+
+            if (verified) {
+                statusEl.textContent = `VERIFIED [${signatureMatch}]`;
+                statusEl.style.color = "#4ade80";
+            } else {
+                statusEl.textContent = `MISMATCH / UNVERIFIED CHARACTERISTICS`;
+                statusEl.style.color = "#dc143c";
+                statusEl.style.textShadow = "0 0 10px rgba(220, 20, 60, 0.4)";
+            }
+        }
+    </script>
+</body>
+</html>
